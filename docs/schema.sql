@@ -55,3 +55,18 @@ CREATE TRIGGER update_companies_updated_at
 CREATE TRIGGER update_jobs_updated_at
   BEFORE UPDATE ON jobs
   FOR EACH ROW EXECUTE FUNCTION update_updated_at_column();
+
+ALTER TABLE jobs
+ADD COLUMN deadline DATE,
+ADD COLUMN languages_required TEXT,
+ADD COLUMN must_have_skills TEXT,
+ADD COLUMN nice_to_have_skills TEXT,
+ADD COLUMN education_required TEXT,
+ADD COLUMN working_hours TEXT,
+ADD COLUMN driving_license_required BOOLEAN DEFAULT false;
+
+ALTER TABLE jobs
+ADD CONSTRAINT unique_job_url UNIQUE (job_url);
+
+UPDATE jobs
+SET city = INITCAP(LOWER(city));
